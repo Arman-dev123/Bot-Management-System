@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0d1117;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+/* Material theme overrides for dark UI */
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-color: rgba(255,255,255,0.05);
+  --mdc-outlined-text-field-label-text-color: rgba(255,255,255,0.5);
+  --mdc-outlined-text-field-input-text-color: white;
+  --mdc-outlined-text-field-outline-color: rgba(255,255,255,0.2);
+  --mdc-outlined-text-field-hover-outline-color: rgba(255,255,255,0.4);
+  --mdc-outlined-text-field-focus-outline-color: #8b5cf6;
+}
+
+.mat-mdc-select-panel {
+  background: #1e1e3a !important;
+  border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+.mat-mdc-option { color: white !important; }
+.mat-mdc-option:hover { background: rgba(139,92,246,0.15) !important; }
+
+.mat-mdc-snack-bar-container { --mdc-snackbar-container-color: #1e1e3a; }

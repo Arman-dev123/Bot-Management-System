@@ -1,0 +1,108 @@
+<div class="page">
+
+  <div class="background-glow glow-1"></div>
+  <div class="background-glow glow-2"></div>
+
+  <div class="content">
+
+    <a routerLink="/dashboard" class="back-btn">
+
+      <mat-icon>
+        arrow_back
+      </mat-icon>
+
+      <span>Back to Dashboard</span>
+
+    </a>
+
+    <div class="header">
+
+      <div>
+        <h1>Bot Details</h1>
+        <p>View complete bot information</p>
+      </div>
+
+    </div>
+
+    @if(bot){
+
+    <div class="detail-card">
+
+      <div class="card-top">
+
+        <div class="bot-avatar">
+
+          {{bot.botName.charAt(0).toUpperCase()}}
+
+        </div>
+
+        <div>
+
+          <h2>{{bot.botName}}</h2>
+          <span class="status">
+            Active
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="info-grid">
+
+        <div class="field">
+
+          <span class="label">
+            Project ID
+          </span>
+
+          <span class="value">
+            {{bot.projectId}}
+          </span>
+
+        </div>
+
+        <div class="field">
+
+          <span class="label">
+            Language
+          </span>
+
+          <span class="value">
+            {{bot.languageCode}}
+          </span>
+
+        </div>
+
+        <div class="field">
+
+          <span class="label">
+            Created
+          </span>
+
+          <span class="value">
+            {{bot.createdDate | date:'medium'}}
+          </span>
+
+        </div>
+
+        <div class="field">
+
+          <span class="label">
+            Updated
+          </span>
+
+          <span class="value">
+            {{bot.updatedDate | date:'medium'}}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    }
+
+  </div>
+
+</div>

@@ -1,0 +1,109 @@
+<div class="page">
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+    <div class="content">
+
+        <a routerLink="/dashboard" class="back-btn">
+
+            <mat-icon>
+                arrow_back
+            </mat-icon>
+
+            Dashboard
+
+        </a>
+
+        <div class="header">
+
+            <h1>Edit Bot</h1>
+
+            <p>
+                Update your bot configuration
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <form
+            [formGroup]="form"
+            (ngSubmit)="submit()">
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>
+                        Bot Name
+                    </mat-label>
+
+                    <input
+                    matInput
+                    formControlName="botName">
+
+                    @if(form.controls.botName.errors?.['required']
+                    && form.controls.botName.touched){
+
+                    <mat-error>
+                        Bot name required
+                    </mat-error>
+
+                    }
+
+                </mat-form-field>
+
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>
+                        Project ID
+                    </mat-label>
+
+                    <input
+                    matInput
+                    formControlName="projectId">
+
+                </mat-form-field>
+
+
+                <mat-form-field appearance="outline">
+
+                    <mat-label>
+                        Language
+                    </mat-label>
+
+                    <mat-select
+                    formControlName="languageCode">
+
+                        <mat-option value="en">
+                            English
+                        </mat-option>
+
+                        <mat-option value="ur">
+                            Urdu
+                        </mat-option>
+
+                        <mat-option value="es">
+                            Spanish
+                        </mat-option>
+
+                    </mat-select>
+
+                </mat-form-field>
+
+                <button
+                mat-raised-button
+                type="submit"
+                class="update-btn">
+
+                    Save Changes
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

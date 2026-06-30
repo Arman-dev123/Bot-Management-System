@@ -1,0 +1,229 @@
+<!-- <div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <mat-icon>smart_toy</mat-icon>
+      <span>BotPlatform</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <a class="nav-item active" routerLink="/dashboard" matRipple>
+        <mat-icon>dashboard</mat-icon><span>Dashboard</span>
+      </a>
+      <a class="nav-item" routerLink="/bots/create" matRipple>
+        <mat-icon>add_circle</mat-icon><span>Create Bot</span>
+      </a>
+
+      @if (bots.length > 0) {
+        <div class="nav-section-label" style="margin-top:16px">My Bots</div>
+        @for (bot of bots; track bot.id) {
+          <a class="nav-item" [routerLink]="['/chat', bot.id]" matRipple>
+            <mat-icon>smart_toy</mat-icon>
+            <span>{{ bot.botName }}</span>
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar">{{ userInitial }}</div>
+        <div>
+          <div class="user-name">{{ currentUser?.name }}</div>
+          <div class="user-email">{{ currentUser?.email }}</div>
+        </div>
+      </div>
+      <button mat-icon-button (click)="logout()" title="Logout">
+        <mat-icon>logout</mat-icon>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{ currentUser?.name }}</p>
+      </div>
+      <button mat-raised-button routerLink="/bots/create" class="create-btn">
+        <mat-icon>add</mat-icon> New Bot
+      </button>
+    </header>
+
+    @if (loading) {
+      <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+    } @else {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon bots-icon"><mat-icon>smart_toy</mat-icon></div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats?.totalBots ?? 0 }}</div>
+            <div class="stat-label">Total Bots</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon messages-icon"><mat-icon>chat_bubble</mat-icon></div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats?.totalMessages ?? 0 }}</div>
+            <div class="stat-label">Total Messages</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon active-icon"><mat-icon>bolt</mat-icon></div>
+          <div class="stat-info">
+            <div class="stat-value">{{ stats?.recentBots?.length ?? 0 }}</div>
+            <div class="stat-label">Recent Bots</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="section-header">
+          <h2>My Bots</h2>
+          <a routerLink="/bots/create" class="see-all">+ Add Bot</a>
+        </div>
+
+        @if (bots.length === 0) {
+          <div class="empty-state">
+            <mat-icon>smart_toy</mat-icon>
+            <h3>No bots yet</h3>
+            <p>Create your first Dialogflow bot to get started</p>
+            <button mat-raised-button routerLink="/bots/create" class="create-btn">
+              Create Bot
+            </button>
+          </div>
+        } @else {
+          <div class="bots-grid">
+            @for (bot of bots; track bot.id) {
+              <div class="bot-card" (click)="openChat(bot.id)" matRipple>
+                <div class="bot-card-header">
+                  <div class="bot-icon"><mat-icon>smart_toy</mat-icon></div>
+                  <div class="bot-menu">
+                    <button mat-icon-button (click)="deleteBot($event, bot.id)" title="Delete">
+                      <mat-icon>delete_outline</mat-icon>
+                    </button>
+                  </div>
+                </div>
+                <h3 class="bot-name">{{ bot.botName }}</h3>
+                <p class="bot-project">{{ bot.projectId }}</p>
+                <div class="bot-meta">
+                  <span class="lang-badge">{{ bot.languageCode }}</span>
+                  <span class="date">{{ bot.createdDate | date:'MMM d' }}</span>
+                </div>
+                <button mat-stroked-button class="chat-btn" (click)="openChat(bot.id); $event.stopPropagation()">
+                  <mat-icon>chat</mat-icon> Chat
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div> -->
+
+
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <mat-icon>smart_toy</mat-icon>
+      <span>BotPlatform</span>
+    </div>
+    
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Menu</div>
+      <a class="nav-item active" routerLink="/dashboard">
+        <mat-icon>dashboard</mat-icon> Dashboard
+      </a>
+      <a class="nav-item" routerLink="/bots/create">
+        <mat-icon>add_circle</mat-icon> Create Bot
+      </a>
+
+      @if(bots.length > 0) {
+        <div class="nav-section-label" style="margin-top:24px">My Bots</div>
+        @for(bot of bots; track bot.id) {
+          <a class="nav-item" [routerLink]="['/chat', bot.id]">
+            <mat-icon>smart_toy</mat-icon> {{bot.botName}}
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar">{{userInitial}}</div>
+        <div>
+          <div class="user-name">{{currentUser?.name}}</div>
+          <div class="user-email">{{currentUser?.email}}</div>
+        </div>
+        <button mat-icon-button (click)="logout()">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1>Dashboard</h1>
+        <p>Welcome back, {{currentUser?.name}}</p>
+      </div>
+      <button mat-raised-button color="primary" routerLink="/bots/create">
+        <mat-icon>add</mat-icon> New Bot
+      </button>
+    </header>
+
+    @if(loading) {
+      <div class="loading-center"><mat-spinner diameter="40"></mat-spinner></div>
+    } @else {
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><mat-icon>smart_toy</mat-icon></div>
+          <div>
+            <div class="stat-value">{{stats?.totalBots ?? 0}}</div>
+            <div class="stat-label">Total Bots</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><mat-icon>chat_bubble</mat-icon></div>
+          <div>
+            <div class="stat-value">{{stats?.totalMessages ?? 0}}</div>
+            <div class="stat-label">Total Messages</div>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-header"><h2>My Bots</h2></div>
+        @if(bots.length === 0) {
+          <div class="empty-state">
+            <mat-icon>smart_toy</mat-icon>
+            <h3>No bots yet</h3>
+            <p>Start by creating your first AI agent.</p>
+          </div>
+        } @else {
+          <div class="bots-grid">
+            @for(bot of bots; track bot.id) {
+              <div class="bot-card" (click)="openChat(bot.id)">
+                <div class="bot-card-header">
+                  <div class="bot-icon"><mat-icon>smart_toy</mat-icon></div>
+                  <div class="bot-menu">
+                    <button mat-icon-button (click)="viewBot($event, bot.id)"><mat-icon>visibility</mat-icon></button>
+                    <button mat-icon-button (click)="editBot($event, bot.id)"><mat-icon>edit</mat-icon></button>
+                    <button mat-icon-button (click)="deleteBot($event, bot.id)"><mat-icon>delete_outline</mat-icon></button>
+                  </div>
+                </div>
+                <h3 class="bot-name">{{bot.botName}}</h3>
+                <div class="bot-meta">
+                  <span class="lang-badge">{{bot.languageCode}}</span>
+                  <span>{{bot.createdDate | date:'MMM d'}}</span>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    }
+  </main>
+</div>
