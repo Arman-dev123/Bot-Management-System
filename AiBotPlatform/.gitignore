@@ -1,0 +1,14 @@
+
+".vs/" 
+"*.slnx" 
+.vs/ *.user *.suo bin/ obj/
+*.user
+bin/
+obj/
+=======
+.vs/
+bin/
+obj/
+*.user
+
+*.suo
